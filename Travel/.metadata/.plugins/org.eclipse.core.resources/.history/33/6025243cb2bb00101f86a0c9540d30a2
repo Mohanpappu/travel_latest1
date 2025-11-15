@@ -1,0 +1,35 @@
+package klu.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import klu.model.Booking;
+import klu.repository.BookingRepository;
+import java.util.Optional;
+
+@Service
+public class BookingService {
+
+    @Autowired
+    private BookingRepository bookingRepository;
+
+    public Booking saveBooking(Booking booking) {
+        Optional<Booking> existing = bookingRepository.findByEmailAndTrainNameAndTravelDate(
+            booking.getEmail(), booking.getTrainName(), booking.getTravelDate()
+        );
+
+        if (existing.isPresent()) {
+            System.out.println("Duplicate booking detected for " + booking.getEmail());
+            return existing.get(); // Return existing booking, no duplicate insert
+        }
+
+        // Set ticketCount from passengers
+        booking.setTicketCount(booking.getPassengers());
+
+        // Calculate and set totalFare
+        double farePerPassenger = booking.getAmount(); // or your own logic
+        booking.setTotalFare(farePerPassenger * booking.getPassengers());
+
+        // Save after setting all required fields
+        return bookingRepository.save(booking);
+    }
+}

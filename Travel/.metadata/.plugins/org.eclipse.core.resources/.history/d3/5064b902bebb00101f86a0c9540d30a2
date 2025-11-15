@@ -1,0 +1,20 @@
+package klu.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+import klu.model.BusTicket;
+import klu.service.BusTicketService;
+
+@CrossOrigin(origins = "*")
+@RestController
+@RequestMapping("/api/tickets")
+public class BusTicketController {
+
+    @Autowired
+    private BusTicketService ticketService;
+
+    @PostMapping("/book")
+    public BusTicket bookTicket(@RequestBody BusTicket ticket) {
+        return ticketService.saveTicket(ticket);
+    }
+}

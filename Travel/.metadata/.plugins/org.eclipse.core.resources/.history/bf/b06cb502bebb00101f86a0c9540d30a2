@@ -1,0 +1,17 @@
+package klu.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import klu.model.BusTicket;
+import klu.repository.BusTicketRepository;
+
+@Service
+public class BusTicketService {
+
+    @Autowired
+    private BusTicketRepository repo;
+
+    public BusTicket saveTicket(BusTicket ticket) {
+        return repo.save(ticket);
+    }
+}
